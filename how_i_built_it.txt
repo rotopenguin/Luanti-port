@@ -1,0 +1,17 @@
+Started with "apt source luanti" on Debian Trixie. I dunno how far off that is
+from the latest mainline Luanti, but it seemed to go smoother. Brought that 
+over to a Bookworm chroot inside Knulli on 343xxsp. Added gmp and jsoncpp to 
+the source tree's lib/ (I think I just grabbed that bit from latest Luanti, 
+but don't quote me on that). Apt added
+
+libcurl4-openssl-dev libleveldb-dev libopenal-dev libspatialindex-dev prometheus-cpp-dev libjsoncpp-dev libluajit-5.1-dev libpq-dev libsqlite3-dev
+
+(besides the usual build tools). 
+
+cmake . -DRUN_IN_PLACE=TRUE -DENABLE_OPENGL=FALSE -DENABLE_OPENGL3=FALSE -DENABLE_GLES2=TRUE -DEGL_LIBRARY=/usr/lib/aarch64-linux-gnu/libEGL.so -DOPENGLES2_INCLUDE_DIR=/usr/include/GLES2/ -DOPENGLES2_LIBRARY=/usr/lib/aarch64-linux-gnu/libGLESv2.so -DUSE_X11=FALSE -DUSE_SDL2=TRUE -DENABLE_CURL=FALSE -DENABLE_UPDATE_CHECKER=FALSE -DENABLE_SYSTEM_JSONCPP=FALSE -DENABLE_SYSTEM_GMP=FALSE -DBUILD_UNITTESTS=FALSE -DBUILD_DOCUMENTATION=FALSE -DENABLE_POSTGRESQL=FALSE  -DENABLE_LTO=TRUE
+
+one make later, and you should have bin/luanti.
+
+As for the libs, anything that isn't from the OG minetest port was nicked from
+Bookworm. One other change that was absoulutely necessary was grabbing the 
+newer builtin/ folder, New Luanti will have a Lua crash with the old builtin. 
