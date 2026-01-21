@@ -1,4 +1,4 @@
-Building from mainline 5.14.0.
+Building from mainline 5.15.0.
 Make a Bookworm chroot inside Knulli on 34xxsp. Slide into that
 
 Patch with meowmeow5.diff to get a soft cursor. 
@@ -14,13 +14,17 @@ libcurl4-openssl-dev libleveldb-dev libopenal-dev libspatialindex-dev prometheus
 
 cmake . -DRUN_IN_PLACE=TRUE -DENABLE_OPENGL=FALSE -DENABLE_OPENGL3=FALSE -DENABLE_GLES2=TRUE -DEGL_LIBRARY=/usr/lib/aarch64-linux-gnu/libEGL.so -DOPENGLES2_INCLUDE_DIR=/usr/include/GLES2/ -DOPENGLES2_LIBRARY=/usr/lib/aarch64-linux-gnu/libGLESv2.so -DUSE_X11=FALSE -DUSE_SDL2=TRUE -DENABLE_CURL=TRUE -DENABLE_UPDATE_CHECKER=FALSE -DENABLE_SYSTEM_JSONCPP=FALSE -DENABLE_SYSTEM_GMP=TRUE -DBUILD_UNITTESTS=FALSE -DBUILD_DOCUMENTATION=FALSE -DENABLE_POSTGRESQL=FALSE  -DENABLE_LTO=TRUE
 
-one make later, and you should have bin/luanti.
+one make later, and you should have bin/luanti. make -j4 is viable (memorywise), 
+thanks to lto postponing the heavy work until the last step.
 
 As for the libs, anything that isn't from the OG minetest port was nicked from
 Bookworm. 
 
 The libluajit.so is taken from Trixie. It's good enough for Mineclonia to not
 throw a fit about the PRNG. Same version number means same abi, right? :trollface:
-I did have one session with Mineclonia where I was in an arboreal area, moved
-ahead of the world generation, and fell into hell. Other than that, things seem 
-fine. 
+
+The main gameplay issue I have is the 34xxsp is only so fast at worldgen. If 
+you jump into a nice looking chasm, you will fall and fall and fall faster
+than any ground can appear beneath you. Repeat until you hit the magma floor
+plane. 
+Playing on a <2gb memory device is not reccommended. 
